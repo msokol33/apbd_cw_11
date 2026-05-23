@@ -1,0 +1,17 @@
+﻿Instrukcja EF Core (Database First)
+Przejdz do katalogu projektu:
+
+1) Dodaj wymagane pakiety EF Core:
+   dotnet add package Microsoft.EntityFrameworkCore --version 10.0.8
+   dotnet add package Microsoft.EntityFrameworkCore.SqlServer --version 10.0.8
+   dotnet add package Microsoft.EntityFrameworkCore.Design --version 10.0.8
+   Polecenia instaluja biblioteki potrzebne do pracy z SQL Server i scaffoldingu.
+
+2) Odtworz paczki NuGet:
+   dotnet restore
+   Polecenie pobiera i odswieza wszystkie zaleznosci projektu.
+
+3) Wygeneruj DbContext i encje na podstawie istniejacej bazy:
+   dotnet ef dbcontext scaffold "Name=ConnectionStrings:DefaultConnectionString" Microsoft.EntityFrameworkCore.SqlServer --context NazwaKlasy --context-dir NazwaKataloguNaContext --output-dir NazwaKataloguNaModele --no-onconfiguring --force
+   Polecenie generuje klasy modeli i kontekst EF Core (Database First), nadpisujac poprzednie pliki.
+
