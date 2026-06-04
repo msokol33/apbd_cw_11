@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using WebApplication.Data;
+using WebApplication.Repositories;
+using WebApplication.Services;
 
 var builder = Microsoft.AspNetCore.Builder.WebApplication.CreateBuilder(args);
 
@@ -10,6 +12,8 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 
 builder.Services.AddDbContext<HospitalContext>(options =>
     options.UseSqlServer(connectionString));
+builder.Services.AddScoped<IPatientsRepository, PatientsRepository>();
+builder.Services.AddScoped<IPatientsService, PatientsService>();
 
 var app = builder.Build();
 if (app.Environment.IsDevelopment())
